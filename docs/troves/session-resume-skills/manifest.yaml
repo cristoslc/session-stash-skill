@@ -1,0 +1,44 @@
+trove: session-resume-skills
+created: 2026-08-05
+refreshed: 2026-08-05
+tags:
+  - session-resume
+  - session-stash
+  - handoff
+  - context-engineering
+  - progressive-disclosure
+  - cross-harness
+  - agent-skills
+  - context-continuity
+  - portable-session
+
+history:
+  - event: created
+    date: 2026-08-05
+    commit: "--"
+    sources: 6
+
+sources:
+  - slug: pocock-handoff-skill
+    url: "https://www.aihero.dev/skills-handoff"
+    fetched: 2026-08-05T03:43:46Z
+
+  - slug: pocock-claude-handoff
+    url: "https://github.com/mattpocock/skills/blob/main/skills/in-progress/claude-handoff/SKILL.md"
+    fetched: 2026-08-05T03:45:00Z
+
+  - slug: agent-session-resume
+    url: "https://github.com/hacktivist123/agent-session-resume"
+    fetched: 2026-08-05T03:45:00Z
+
+  - slug: claude-native-sessions
+    url: "https://code.claude.com/docs/en/sessions"
+    fetched: 2026-08-05T03:43:55Z
+
+  - slug: artem-session-file
+    url: "https://artemxtech.substack.com/p/never-lose-your-work-between-claude"
+    fetched: 2026-08-05T03:43:55Z
+
+  - slug: pocock-skills-guide
+    url: "https://agentpedia.codes/blog/matt-pocock-skills-real-engineers-guide"
+    fetched: 2026-08-05T03:43:55Z
