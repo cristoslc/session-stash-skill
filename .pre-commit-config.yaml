@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: bats-tests
+        name: bats tests
+        entry: bash -c 'cd "$(git rev-parse --show-toplevel)" && ./scripts/run-tests.sh'
+        language: system
+        pass_filenames: false
+        files: '^(scripts|tests)/'
+
+      - id: secret-scan
+        name: scan for hardcoded secrets
+        entry: git-secrets --scan
+        language: system
+        pass_filenames: false
