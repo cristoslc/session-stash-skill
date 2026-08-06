@@ -1,0 +1,6 @@
+# docs/session-stash/settings.yaml — plaintext, scrubbed
+stash_count_threshold: 8
+keys:
+  - public_key: age1ghaevwd8lga47qxntnswpug8kxh0stlms288z8kevcvgf9wmuv9s08yxpv
+    confirmed_source: "1password secure note 'session-stash-skill age key' (Private vault)"
+    confirmed_on: 2026-08-05
