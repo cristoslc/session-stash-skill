@@ -8,7 +8,7 @@ Related troves: [ai-agent-instruction-routing-patterns](https://github.com/crist
 
 ## The short answer
 
-Yes — Matt Pocock's `/handoff` skill is the closest mainstream analog, and it is already a first-class pattern in the Claude community. A second, more rigorous comparator is `hacktivist123/agent-session-resume`, which is a fully engineered cross-harness resume skill. Both are **resume/continuation** tools, not **durable encrypted stash** tools. session-stash's differentiators — durable git-versioned capture, full-stash encryption at rest, replayable pops, progressive-disclosure context tiers, operator-initiated stash — are absent from every comparator found.
+Yes — Matt Pocock's `/handoff` skill is the closest mainstream analog, and it is already a first-class pattern in the Claude community. A second, more rigorous comparator is `hacktivist123/agent-session-resume`, which is a fully engineered cross-harness resume skill. Both are **resume/continuation** tools, not **durable encrypted stash** tools. session-stash's differentiators — durable git-versioned capture, full-stash encryption at rest, consumptive pops, progressive-disclosure context tiers, operator-initiated stash — are absent from every comparator found.
 
 ## Key findings by theme
 
@@ -60,7 +60,7 @@ Yes — Matt Pocock's `/handoff` skill is the closest mainstream analog, and it 
 ## Gaps in the comparators (where session-stash differentiates)
 
 - **Encryption at rest**: none of the comparators encrypt; transcripts/handoffs/vault files are plaintext. session-stash's invariant (full-stash encryption; only the scrubbed AGENTS.md plaintext) is unique here.
-- **Replayable pops**: no comparator has a stash/pop lifecycle where popping never destroys the stash; no off-ramp/backlog past a threshold.
+- **Consumptive pops** *(design changed 2026-08-12: originally "replayable pops")*: no comparator has a stash/pop lifecycle at all, let alone a consumptive pop (logical destruction + move to `consumed/`, never deleted) or an off-ramp/backlog past a threshold.
 - **Progressive-disclosure context tiers**: no comparator sizes a resume to the resuming agent's actual context window (32k/64k/128k/200k/500k/1M tiers with state in sidecars). Claude's binary summary-vs-full and agent-session-resume's digest are the nearest but not tiered.
 - **Capture of session-relevant uncommitted work + reference files**: agent-session-resume reads existing stores but doesn't package work; session-stash captures transcript + uncommitted work + references as the stash.
 - **Git tagging/versioning**: Claude transcripts live outside git and rot; the stash is a versioned artifact with a git tag.

@@ -28,7 +28,7 @@ You make in-flight agent sessions portable across harnesses, context windows, an
 
 ## The invariants (MUST NOT violate)
 
-1. **Replayable pops** — popping never destroys or consumes a stash. The same stash can be popped into multiple harnesses concurrently.
+1. **Consumptive pops** — popping consumes the stash: it is logically destroyed (leaves the active index, like `git stash drop`) but **never physically deleted**. The folder moves to `consumed/` and stays readable so the resuming agent can keep referencing its contents. A stash can be popped into only one session.
 2. **Full-stash encryption at rest** — transcripts are untrustworthy by default. Only the stash's `AGENTS.md` is plaintext, and only if it passes the scrubbing contract.
 3. **Light resume is context-only** — the disclosure stack is summarized context; all state (patch, file map, git tag) lives in sidecars the resuming agent pulls on demand.
 4. **Operator-initiated** — you stash only when the operator asks. Never auto-stash.
@@ -56,7 +56,8 @@ The pop is **not in the skill** — it's the stash folder's own AGENTS.md doing 
 1. Read the stash's `AGENTS.md` first — it routes what to load for your context window.
 2. Pull sidecars (patch, file map, git tag) only as needed.
 3. Decrypt transcript/resume with the referenced key.
-4. Resume. Popping never modifies the stash.
+4. Resume.
+5. **Consume the stash** — once resumed, move the folder from `docs/session-stash/<name>/` to `docs/session-stash/consumed/<name>/`, drop it from the active index (`README.md`), and write a `consumed.md` tombstone inside it recording the pop date and the resumed session's outcome. This is a **move, never an `rm`** — the folder stays readable so you (or a future operator) can reference its contents after popping. A pop is single-use: the same stash cannot be popped into two sessions.
 
 ## Key retrieval
 

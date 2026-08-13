@@ -9,11 +9,14 @@ The active-stash index. Plaintext, scrubbed. Lists every active stash with one l
 ```markdown
 # Session Stashes
 
-Active stashes (N). Backlog stashes are in `backlog/`.
+Active stashes (N). Backlog stashes are in `backlog/`, consumed (popped) stashes are in `consumed/`.
 
 | Stash | Date | Topic (one line) | Status |
 |-------|------|------------------|--------|
 | 2026-08-04_14-30-debug-backup-pipeline | 2026-08-04 | Debugging a scheduled backup failure | active |
+| 2026-08-05_09-00-deploy-rollout | 2026-08-05 | Rolling out the deploy pipeline | consumed @ 2026-08-06 |
+
+Consumed stashes are popped single-use: they leave the active index but their folder stays in `consumed/` (readable) and carries a `consumed.md` tombstone. A pop is a move, never a delete.
 
 ## Off-ramp
 When the active count exceeds the threshold in `settings.yaml`, propose archiving some stashes to `backlog/`.
@@ -37,6 +40,7 @@ docs/session-stash/
 ├── README.md            # index (plaintext, scrubbed)
 ├── settings.yaml        # keys + threshold (plaintext, scrubbed)
 ├── backlog/             # archived stashes (never deleted)
+├── consumed/            # popped stashes (moved here, never deleted)
 └── YYYY-MM-DD_HH-MM-<slug>/
     ├── AGENTS.md        # plaintext, scrubbed — the router
     ├── resume.md.age    # disclosure stack, encrypted

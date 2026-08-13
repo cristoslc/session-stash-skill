@@ -8,7 +8,11 @@ A durable, git-versioned, encrypted capture of an in-flight agent session, store
 
 ## Pop
 
-The act of resuming a stash. Popping **never destroys** the stash — a stash is replayable and can be popped into multiple harnesses concurrently. Popping is self-orienting: the resuming agent reads the stash's own AGENTS.md, which routes it to the right content for its context window.
+The act of resuming a stash. Popping **consumes** the stash: it is logically destroyed (it leaves the active index, like `git stash drop`) but is **never physically deleted** — the folder moves to `consumed/` and stays readable for post-pop reference. A stash can be popped into only one session. Popping is self-orienting: the resuming agent reads the stash's own AGENTS.md, which routes it to the right content for its context window.
+
+## Consumed
+
+A stash that has been popped. It lives in `docs/session-stash/consumed/`, is dropped from the active index, and carries a `consumed.md` tombstone recording the pop date and resumed outcome. It is a **move, never a delete** — the contents remain readable so a resuming agent or future operator can keep referencing them.
 
 ## File map
 

@@ -1,6 +1,6 @@
 # Session Stashes
 
-Active stashes (1). Backlog stashes are in `backlog/`.
+Active stashes (1). Backlog stashes are in `backlog/`, consumed (popped) stashes are in `consumed/`.
 
 | Stash | Date | Topic (one line) | Status |
 |-------|------|------------------|--------|

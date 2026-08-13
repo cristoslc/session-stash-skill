@@ -26,7 +26,7 @@ There are no runtime containers. The "containers" are artifacts:
 
 | Container | Description |
 |-----------|-------------|
-| Stash folder | `docs/session-stash/<name>/` — AGENTS.md (plaintext router) + encrypted payloads |
+| Stash folder | `docs/session-stash/<name>/` — AGENTS.md (plaintext router) + encrypted payloads; consumed stashes move to `consumed/` |
 | Index + settings | `docs/session-stash/README.md` + `settings.yaml` (plaintext metadata) |
 | Skill files | `skills/session-stash/` — SKILL.md + references + scripts |
 | Test suite | `tests/` — bats suites for the scripts |
@@ -34,7 +34,7 @@ There are no runtime containers. The "containers" are artifacts:
 ### L3 — Components
 
 - **Capture flow** — folder creation, file-map reconstruction, transcript normalization, disclosure-stack authoring, scrubbing, encryption, index update.
-- **Pop flow** — self-orienting: the stash AGENTS.md routes the resuming agent; state sidecars pulled on demand.
+- **Pop flow** — self-orienting: the stash AGENTS.md routes the resuming agent; state sidecars pulled on demand. After resume, the stash is consumed (moved to `consumed/`, dropped from the index, tombstoned).
 - **Conversion flow** — stash → sashay/musing/Jira, closing the stash to backlog.
 - **Off-ramp** — threshold-based proposal to archive to `backlog/`.
 - **Key retrieval** — agent judgment + operator confirmation, remembered in `settings.yaml`.
@@ -61,6 +61,7 @@ sequenceDiagram
     Ag->>St: read AGENTS.md (router)
     Ag->>SM: retrieve key (remembered)
     Ag->>St: decrypt resume/transcript per window tier
+    Ag->>St: resume, then consume (move to consumed/, drop from index, tombstone)
 ```
 
 ## Security posture

@@ -18,7 +18,7 @@ The session stash is an **independent, harness-agnostic concept** — it is not 
 
 Key invariants:
 
-- **Replayable pops** — popping a stash never destroys it.
+- **Consumptive pops** — popping consumes a stash: it leaves the active index (logical destruction, like `git stash drop`) but is **never physically deleted** — the folder moves to `consumed/` and stays readable for post-pop reference.
 - **Full-stash encryption at rest** — transcripts are untrustworthy by default; only the stash's own `AGENTS.md` is plaintext, written to a scrubbing contract.
 - **Light resume is context-only** — a progressive-disclosure stack sized to the resuming agent's context window; state lives in sidecars.
 - **Operator-initiated** — stashing happens only when the operator asks.
@@ -42,7 +42,7 @@ The design was settled by a 19-tension parley recorded at
 (`~/Documents/202604-workstation`). Summary:
 
 1. Stash = durable, git-versioned, harness-agnostic capture at `docs/session-stash/<name>/`.
-2. Replayable pops; off-ramp via a backlog subdirectory past a threshold count.
+2. Consumptive pops; off-ramp via a backlog subdirectory past a threshold count.
 3. Conversion (→ sashay/musing/Jira) is judgment-based and closes the stash.
 4. Full session = normalized transcript + git tag + session-relevant patch (file map built from agent history at stash time).
 5. Light resume = context-only progressive-disclosure stack (32k/64k/128k/200k/500k/1M tiers); state in sidecars.
