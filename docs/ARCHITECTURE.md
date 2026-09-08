@@ -26,14 +26,14 @@ There are no runtime containers. The "containers" are artifacts:
 
 | Container | Description |
 |-----------|-------------|
-| Stash folder | `docs/session-stash/<name>/` — AGENTS.md (plaintext router) + encrypted payloads; consumed stashes move to `consumed/` |
+| Stash folder | `docs/session-stash/<name>/` — AGENTS.md (plaintext router) + encrypted payloads (plaintext payloads only for operator-opted-out unencrypted stashes, confirmed before commit); consumed stashes move to `consumed/` |
 | Index + settings | `docs/session-stash/README.md` + `settings.yaml` (plaintext metadata) |
 | Skill files | `skills/session-stash/` — SKILL.md + references + scripts |
 | Test suite | `tests/` — bats suites for the scripts |
 
 ### L3 — Components
 
-- **Capture flow** — folder creation, file-map reconstruction, transcript normalization, disclosure-stack authoring, scrubbing, encryption, index update.
+- **Capture flow** — folder creation, file-map reconstruction, transcript normalization, disclosure-stack authoring, scrubbing, encryption (or operator-opted-out plaintext mode with confirmed scrubbing), index update.
 - **Pop flow** — self-orienting: the stash AGENTS.md routes the resuming agent; state sidecars pulled on demand. After resume, the stash is consumed (moved to `consumed/`, dropped from the index, tombstoned).
 - **Conversion flow** — stash → sashay/musing/Jira, closing the stash to backlog.
 - **Off-ramp** — threshold-based proposal to archive to `backlog/`.
@@ -66,8 +66,9 @@ sequenceDiagram
 
 ## Security posture
 
-- Full-stash encryption at rest; transcripts untrustworthy by default.
-- Only the scrubbed AGENTS.md is plaintext.
+- Full-stash encryption at rest by default; transcripts untrustworthy by default.
+- Unencrypted stashes only by explicit operator opt-out, and never committed until the operator confirms they are intended and secret-free.
+- Only the scrubbed AGENTS.md is plaintext by default; in confirmed unencrypted stashes, payload files are scrubbed too.
 - Per-project age keys; retrieval confirmed by operator on first use per key.
 - Fail loud: missing/unreadable/undecryptable stashes stop the flow, never degrade.
 

@@ -4,7 +4,7 @@ Prose glossary of the session-stash domain, for anyone — human or agent — wo
 
 ## Stash
 
-A durable, git-versioned, encrypted capture of an in-flight agent session, stored at `docs/session-stash/<name>/` in a consumer project. It is the **unit of portability**: a complete capsule of what a session was doing, what it learned, and what state it left behind, readable by any harness.
+A durable, git-versioned capture of an in-flight agent session, stored at `docs/session-stash/<name>/` in a consumer project, encrypted at rest by default (plaintext only for operator-opted-out, operator-confirmed unencrypted stashes). It is the **unit of portability**: a complete capsule of what a session was doing, what it learned, and what state it left behind, readable by any harness.
 
 ## Pop
 

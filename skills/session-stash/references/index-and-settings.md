@@ -29,6 +29,7 @@ Topic lines follow the scrubbing contract — generic, no secrets.
 Plaintext, scrubbed. Holds:
 
 - `stash_count_threshold` — off-ramp threshold (default 8).
+- `stashes` — list of `{name, mode, unencrypted_confirmed_on?}` entries; `mode` is `encrypted` (default) or `unencrypted` (operator opt-out, committed only after operator confirmation).
 - `keys` — list of `{public_key, confirmed_source, confirmed_on}` entries from first-use-per-key confirmation.
 
 See `encryption-and-keys.md` for the schema and the rule that this file never holds private material.
@@ -43,12 +44,14 @@ docs/session-stash/
 ├── consumed/            # popped stashes (moved here, never deleted)
 └── YYYY-MM-DD_HH-MM-<slug>/
     ├── AGENTS.md        # plaintext, scrubbed — the router
-    ├── resume.md.age    # disclosure stack, encrypted
-    ├── transcript.md.age# full session, encrypted
-    ├── file-map.md.age  # state sidecar, encrypted
-    ├── git-tag.txt.age  # state sidecar, encrypted
-    ├── patch.diff.age   # state sidecar, encrypted
-    └── refs/            # reference files, encrypted
+    ├── resume.md.age    # disclosure stack, encrypted (encrypted stashes)
+    ├── transcript.md.age# full session, encrypted (encrypted stashes)
+    ├── file-map.md.age  # state sidecar, encrypted (encrypted stashes)
+    ├── git-tag.txt.age  # state sidecar, encrypted (encrypted stashes)
+    ├── patch.diff.age   # state sidecar, encrypted (encrypted stashes)
+    └── refs/            # reference files, encrypted (encrypted stashes)
 ```
+
+In an `unencrypted` stash (operator opt-out, committed only after operator confirmation), the same files exist without the `.age` suffix and are scrubbed per the scrubbing contract. The index row should carry the mode, e.g. `| 2026-08-04_14-30-debug | 2026-08-04 | … | active (unencrypted) |`.
 
 Naming convention: `YYYY-MM-DD_HH-MM-<slug>` (e.g. `2026-08-04_14-30-debug-backup-pipeline`).

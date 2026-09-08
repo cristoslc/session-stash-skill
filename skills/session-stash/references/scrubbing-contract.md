@@ -1,6 +1,8 @@
 # Scrubbing Contract
 
-The stash's `AGENTS.md` is the **only** plaintext file in a stash folder. Everything else is encrypted. It must be written so that a completely cold agent — one with zero prior context about the project, the operator, or the session — can read it safely and act correctly, without the file leaking anything.
+The stash's `AGENTS.md` is **by default the only** plaintext file in a stash folder (everything else is encrypted). It must be written so that a completely cold agent — one with zero prior context about the project, the operator, or the session — can read it safely and act correctly, without the file leaking anything.
+
+In an **unencrypted stash** (operator opt-out), the payload files (`resume.md`, `transcript.md`, tiers, `file-map.md`, `refs/` content) will sit plaintext in the repo too. Every one of them must pass this contract as if it were the AGENTS.md, and the stash MUST NOT be committed until the operator explicitly confirms it is intended and secret-free.
 
 ## Purpose
 
@@ -39,3 +41,5 @@ Write the AGENTS.md from the *structure* of the session, not its content. If you
 ## Validation
 
 Before committing, re-read the stash AGENTS.md cold: imagine a stranger opens the repo. If anything in the file would tell them something you wouldn't publish, scrub it. The scrubbing check is a gate — a stash whose AGENTS.md fails this contract MUST NOT be committed with that file plaintext.
+
+For an unencrypted stash, apply the same cold-read gate to every payload file before the operator-confirmation commit. A payload that can't pass scrubbing must be encrypted or removed — never committed plaintext.
